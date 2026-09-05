@@ -1,0 +1,20 @@
+# Smriti Setu
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+ios/Pods/
+macos/Pods/
+*.iml
+.idea/
+app/.dart_tool/
+app/build/
+
+# Server
+server/node_modules/
+server/data/*.db
+server/data/*.db-*
+
+# OS
+.DS_Store
