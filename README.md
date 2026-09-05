@@ -69,4 +69,4 @@ Memory, attention, reaction, pattern, visual/spatial, language, and executive-fu
 
 ## Languages
 
-English, Hindi, and Bengali via ARB localization (`app/lib/l10n`).
+English, Hindi, and Bengali via ARB localization (`app/lib/l10n`),
