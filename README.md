@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smriti Setu
 
 Offline-first patient care and cognitive assessment for Android, iOS, Windows, macOS, and web.
@@ -70,3 +71,6 @@ Memory, attention, reaction, pattern, visual/spatial, language, and executive-fu
 ## Languages
 
 English, Hindi, and Bengali via ARB localization (`app/lib/l10n`).
+=======
+# SmritiSetu
+>>>>>>> 3bce2eb166876b626e255f506c413072e7857718
