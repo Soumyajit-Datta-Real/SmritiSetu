@@ -47,29 +47,21 @@ class SettingsScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          RadioListTile<String>(
-            title: Text(l10n.english),
-            value: 'en',
+          RadioGroup<String>(
             groupValue: settings.locale,
-            onChanged: (v) => ref
-                .read(settingsProvider.notifier)
-                .update(settings.copyWith(locale: v)),
-          ),
-          RadioListTile<String>(
-            title: Text(l10n.hindi),
-            value: 'hi',
-            groupValue: settings.locale,
-            onChanged: (v) => ref
-                .read(settingsProvider.notifier)
-                .update(settings.copyWith(locale: v)),
-          ),
-          RadioListTile<String>(
-            title: Text(l10n.bengali),
-            value: 'bn',
-            groupValue: settings.locale,
-            onChanged: (v) => ref
-                .read(settingsProvider.notifier)
-                .update(settings.copyWith(locale: v)),
+            onChanged: (value) {
+              if (value == null) return;
+              ref
+                  .read(settingsProvider.notifier)
+                  .update(settings.copyWith(locale: value));
+            },
+            child: Column(
+              children: [
+                RadioListTile<String>(title: Text(l10n.english), value: 'en'),
+                RadioListTile<String>(title: Text(l10n.hindi), value: 'hi'),
+                RadioListTile<String>(title: Text(l10n.bengali), value: 'bn'),
+              ],
+            ),
           ),
           const Divider(),
           ListTile(

@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:uuid/uuid.dart';
+
 import '../api/api_client.dart';
 import '../local/local_database.dart';
 import '../../domain/models/models.dart';
@@ -31,7 +33,11 @@ class SyncEngine {
     return !result.contains(ConnectivityResult.none);
   }
 
-  Future<void> enqueue(String entityType, Map<String, dynamic> data, {int priority = 0}) async {
+  Future<void> enqueue(
+    String entityType,
+    Map<String, dynamic> data, {
+    int priority = 0,
+  }) async {
     final db = await LocalDatabase.instance;
     await db.insert('sync_queue', {
       'id': data['id'] ?? _uuid.v4(),
@@ -46,14 +52,25 @@ class SyncEngine {
     if (!await isOnline()) return null;
 
     final db = await LocalDatabase.instance;
-    final revision = int.tryParse(await LocalDatabase.getMeta('last_server_revision') ?? '0') ?? 0;
+    final revision =
+        int.tryParse(
+          await LocalDatabase.getMeta('last_server_revision') ?? '0',
+        ) ??
+        0;
 
-    final queue = await db.query('sync_queue', orderBy: 'priority DESC, created_at ASC');
-    final uploads = queue.map((row) => {
-          'id': row['id'],
-          'entity_type': row['entity_type'],
-          'data': jsonDecode(row['payload'] as String),
-        }).toList();
+    final queue = await db.query(
+      'sync_queue',
+      orderBy: 'priority DESC, created_at ASC',
+    );
+    final uploads = queue
+        .map(
+          (row) => {
+            'id': row['id'],
+            'entity_type': row['entity_type'],
+            'data': jsonDecode(row['payload'] as String),
+          },
+        )
+        .toList();
 
     try {
       final response = await _api.post('/sync/push', {
@@ -65,16 +82,21 @@ class SyncEngine {
         await db.delete('sync_queue', where: 'id = ?', whereArgs: [id]);
       }
 
-      for (final item in (response['game_result'] as List? ?? [])) {}
-      _applyDownloads(response['downloads'] as List? ?? []);
+      await _applyDownloads(response['downloads'] as List? ?? []);
 
       final newRevision = response['server_revision'] as int? ?? revision;
-      await LocalDatabase.setMeta('last_server_revision', newRevision.toString());
-      await LocalDatabase.setMeta('last_sync_time', DateTime.now().toIso8601String());
+      await LocalDatabase.setMeta(
+        'last_server_revision',
+        newRevision.toString(),
+      );
+      await LocalDatabase.setMeta(
+        'last_sync_time',
+        DateTime.now().toIso8601String(),
+      );
 
-      return getMetadata();
+      return await getMetadata();
     } catch (_) {
-      return getMetadata();
+      return await getMetadata();
     }
   }
 
@@ -94,7 +116,8 @@ class SyncEngine {
             'dosage': payload['dosage'] ?? '',
             'time_of_day': payload['time_of_day'] ?? '08:00',
             'frequency': payload['frequency'] ?? 'daily',
-            'start_date': payload['start_date'] ?? DateTime.now().toIso8601String(),
+            'start_date':
+                payload['start_date'] ?? DateTime.now().toIso8601String(),
             'end_date': payload['end_date'],
             'is_active': 1,
           });
@@ -119,7 +142,8 @@ class SyncEngine {
             'content': payload['content'],
             'message_type': payload['message_type'] ?? 'message',
             'is_read': 0,
-            'created_at': payload['created_at'] ?? DateTime.now().toIso8601String(),
+            'created_at':
+                payload['created_at'] ?? DateTime.now().toIso8601String(),
             'sync_status': 'synced',
           });
           break;

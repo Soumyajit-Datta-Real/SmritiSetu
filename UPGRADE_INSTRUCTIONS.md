@@ -20,7 +20,7 @@ Notes:
 - If you prefer manual control, see `app/pubspec.yaml` and `server/package.json` and use `flutter pub upgrade` / `npm update` directly.
 
 Web and local database notes
-- This upgrade adds a cross-platform local database abstraction using `sembast` for native and `sembast_web` for web builds. See `lib/core/local_db` for the implementation and usage.
+- This upgrade adds a cross-platform local database abstraction using `sembast` for native and `sembast_web` for web builds. See `app/lib/core/local_db` for the implementation and usage.
 - To build the Flutter app for web (so it can be served as a website):
 
 ```bash

@@ -1,8 +1,4 @@
-import 'dart:async';
-import 'package:sembast/sembast.dart';
-import 'package:sembast/sembast_io.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
+import 'package:sembast_web/sembast_web.dart';
 
 class LocalDatabase {
   static final LocalDatabase instance = LocalDatabase._internal();
@@ -12,16 +8,18 @@ class LocalDatabase {
   final _stores = <String, StoreRef>{};
 
   Future<void> init({String dbName = 'smriti_setu.db'}) async {
-    final dir = await getApplicationDocumentsDirectory();
-    final dbPath = p.join(dir.path, dbName);
-    _db = await databaseFactoryIo.openDatabase(dbPath);
+    _db = await databaseFactoryWeb.openDatabase(dbName);
   }
 
   StoreRef _store(String name) {
     return _stores.putIfAbsent(name, () => stringMapStoreFactory.store(name));
   }
 
-  Future<void> put(String storeName, String key, Map<String, dynamic> value) async {
+  Future<void> put(
+    String storeName,
+    String key,
+    Map<String, dynamic> value,
+  ) async {
     final store = _store(storeName);
     await store.record(key).put(_db, value);
   }
@@ -35,7 +33,9 @@ class LocalDatabase {
   Future<List<Map<String, dynamic>>> getAll(String storeName) async {
     final store = _store(storeName);
     final records = await store.find(_db);
-    return records.map((r) => Map<String, dynamic>.from(r.value)).toList();
+    return records
+        .map((r) => Map<String, dynamic>.from(r.value as Map))
+        .toList();
   }
 
   Future<void> delete(String storeName, String key) async {

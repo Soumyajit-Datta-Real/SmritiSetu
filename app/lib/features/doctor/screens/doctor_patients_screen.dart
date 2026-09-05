@@ -88,7 +88,7 @@ class _DoctorPatientsScreenState extends ConsumerState<DoctorPatientsScreen> {
       final data = await ref.read(apiClientProvider).post('/patients', {
         'name': result,
       });
-      if (!mounted) return;
+      if (!context.mounted) return;
       final code = data['patient']?['pairing_code'] as String? ?? '';
       await showDialog(
         context: context,
