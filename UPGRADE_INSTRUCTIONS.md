@@ -5,7 +5,6 @@ Run the provided PowerShell script to attempt upgrades for both the Flutter app 
 Quick run (from repo root):
 
 ```powershell
-.\	emplates\ # if using Powershell from repo root
 powershell -ExecutionPolicy Bypass -File .\scripts\upgrade-deps.ps1
 ```
 
@@ -37,10 +36,24 @@ Minimal example to serve the web build (add to `server/src/index.js`):
 ```js
 import express from 'express';
 import path from 'path';
+import fs from 'fs';
 
 const app = express();
-app.use(express.static(path.join(process.cwd(), 'public')));
-app.get('*', (req, res) => res.sendFile(path.join(process.cwd(), 'public', 'index.html')));
+const publicPath = path.join(process.cwd(), 'public');
+app.use(express.static(publicPath));
+
+// ... API routes ...
+
+// SPA fallback:
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api') || req.path === '/health') return next();
+  const indexPath = path.join(publicPath, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    next();
+  }
+});
 
 app.listen(process.env.PORT || 3000);
 ```

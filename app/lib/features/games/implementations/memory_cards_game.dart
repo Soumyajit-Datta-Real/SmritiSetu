@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
+
 import '../../../l10n/app_localizations.dart';
-import 'cognitive_game.dart';
+import '../core/cognitive_game.dart';
 
 class MemoryCardsGame implements CognitiveGame {
   @override
@@ -14,24 +16,23 @@ class MemoryCardsGame implements CognitiveGame {
 
   @override
   GameHelpContent getHelp(AppLocalizations l10n) => GameHelpContent(
-        purpose: l10n.helpMemoryPurpose,
-        whatToDo: l10n.helpMemoryWhat,
-        rules: l10n.helpMemoryRules,
-        example: l10n.helpMemoryExample,
-        howItEnds: l10n.helpMemoryEnds,
-      );
+    purpose: l10n.helpMemoryPurpose,
+    whatToDo: l10n.helpMemoryWhat,
+    rules: l10n.helpMemoryRules,
+    example: l10n.helpMemoryExample,
+    howItEnds: l10n.helpMemoryEnds,
+  );
 
   @override
   Widget buildGame({
     required int difficulty,
     required void Function(GameOutcome outcome) onComplete,
     required bool reducedAnimation,
-  }) =>
-      _MemoryCardsWidget(
-        pairCount: 4 + difficulty,
-        onComplete: onComplete,
-        reducedAnimation: reducedAnimation,
-      );
+  }) => _MemoryCardsWidget(
+    pairCount: 4 + difficulty,
+    onComplete: onComplete,
+    reducedAnimation: reducedAnimation,
+  );
 }
 
 class _MemoryCardsWidget extends StatefulWidget {
@@ -57,7 +58,16 @@ class _MemoryCardsWidgetState extends State<_MemoryCardsWidget> {
   int errors = 0;
   int attempts = 0;
   final _startTime = DateTime.now();
-  final _icons = [Icons.star, Icons.favorite, Icons.home, Icons.pets, Icons.eco, Icons.wb_sunny, Icons.cloud, Icons.music_note];
+  final _icons = [
+    Icons.star,
+    Icons.favorite,
+    Icons.home,
+    Icons.pets,
+    Icons.eco,
+    Icons.wb_sunny,
+    Icons.cloud,
+    Icons.music_note,
+  ];
 
   @override
   void initState() {
@@ -116,16 +126,18 @@ class _MemoryCardsWidgetState extends State<_MemoryCardsWidget> {
 
   void _finish() {
     final duration = DateTime.now().difference(_startTime).inMilliseconds;
-    final accuracy = attempts > 0 ? matches / attempts : 1.0;
-    final score = (accuracy * 100).clamp(0, 100);
-    widget.onComplete(GameOutcome(
-      score: score,
-      accuracy: accuracy,
-      errors: errors,
-      attempts: attempts,
-      durationMs: duration,
-      completionStatus: 'completed',
-    ));
+    final accuracy = attempts > 0 ? (matches / attempts).toDouble() : 1.0;
+    final score = (accuracy * 100).clamp(0, 100).toDouble();
+    widget.onComplete(
+      GameOutcome(
+        score: score,
+        accuracy: accuracy,
+        errors: errors,
+        attempts: attempts,
+        durationMs: duration,
+        completionStatus: 'completed',
+      ),
+    );
   }
 
   @override
@@ -144,19 +156,29 @@ class _MemoryCardsWidgetState extends State<_MemoryCardsWidget> {
         return GestureDetector(
           onTap: () => _onTap(i),
           child: AnimatedContainer(
-            duration: widget.reducedAnimation ? Duration.zero : const Duration(milliseconds: 300),
+            duration: widget.reducedAnimation
+                ? Duration.zero
+                : const Duration(milliseconds: 300),
             decoration: BoxDecoration(
               color: card.matched
                   ? Colors.green.shade100
                   : card.flipped
-                      ? Colors.white
-                      : Theme.of(context).colorScheme.primary,
+                  ? Colors.white
+                  : Theme.of(context).colorScheme.primary,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Center(
               child: card.flipped || card.matched
-                  ? Icon(card.icon, size: 36, color: Theme.of(context).colorScheme.primary)
-                  : const Icon(Icons.help_outline, color: Colors.white, size: 28),
+                  ? Icon(
+                      card.icon,
+                      size: 36,
+                      color: Theme.of(context).colorScheme.primary,
+                    )
+                  : const Icon(
+                      Icons.help_outline,
+                      color: Colors.white,
+                      size: 28,
+                    ),
             ),
           ),
         );

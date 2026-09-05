@@ -414,4 +414,191 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sosButton => 'SOS';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get paired => 'Paired';
+
+  @override
+  String get notPaired => 'Not paired yet';
+
+  @override
+  String weekLabel(int n) {
+    return 'Week $n';
+  }
+
+  @override
+  String get recentlyCompletedGames => 'Recently completed games';
+
+  @override
+  String get pendingActivities => 'Pending activities';
+
+  @override
+  String get findLabel => 'Find';
+
+  @override
+  String roundOf(int current, int total) {
+    return 'Round $current / $total';
+  }
+
+  @override
+  String get waitForGreen => 'Wait for green…';
+
+  @override
+  String get tapNow => 'Tap now!';
+
+  @override
+  String get tooEarly => 'Too early! Wait for green.';
+
+  @override
+  String get evenLeftOddRight => 'Even ←  → Odd';
+
+  @override
+  String get sortLeft => 'Left';
+
+  @override
+  String get sortRight => 'Right';
+
+  @override
+  String get categoryFruits => 'Fruits';
+
+  @override
+  String get categoryAnimals => 'Animals';
+
+  @override
+  String get categoryColors => 'Colors';
+
+  @override
+  String patternLabel(int current, int total) {
+    return 'Pattern $current / $total';
+  }
+
+  @override
+  String get callCaretaker => 'Call caretaker';
+
+  @override
+  String get helpMemoryPurpose =>
+      'Practice remembering where objects are located.';
+
+  @override
+  String get helpMemoryWhat => 'Tap cards to flip them. Find matching pairs.';
+
+  @override
+  String get helpMemoryRules =>
+      'Only two cards can be open at a time. Match all pairs to finish.';
+
+  @override
+  String get helpMemoryExample =>
+      'If you see a star on one card, find the other star.';
+
+  @override
+  String get helpMemoryEnds => 'The activity ends when all pairs are matched.';
+
+  @override
+  String get helpAttentionPurpose =>
+      'Practice focusing on specific objects among distractions.';
+
+  @override
+  String get helpAttentionWhat =>
+      'Find and tap all target objects shown at the top.';
+
+  @override
+  String get helpAttentionRules =>
+      'Do not tap wrong objects. Find all targets.';
+
+  @override
+  String get helpAttentionExample =>
+      'If the target is a circle, tap only circles.';
+
+  @override
+  String get helpAttentionEnds =>
+      'The activity ends when all targets are found.';
+
+  @override
+  String get helpReactionPurpose =>
+      'Measure how quickly you respond to a visual cue.';
+
+  @override
+  String get helpReactionWhat =>
+      'Wait for the circle to turn green, then tap as fast as you can.';
+
+  @override
+  String get helpReactionRules =>
+      'Do not tap before green appears. Complete 5 rounds.';
+
+  @override
+  String get helpReactionExample => 'Gray circle, wait, then green — tap.';
+
+  @override
+  String get helpReactionEnds =>
+      'After 5 successful taps, your times are saved.';
+
+  @override
+  String get helpPatternPurpose =>
+      'Identify the next element in a visual sequence.';
+
+  @override
+  String get helpPatternWhat =>
+      'Look at the pattern and select the missing piece.';
+
+  @override
+  String get helpPatternRules =>
+      'Choose the option that completes the pattern.';
+
+  @override
+  String get helpPatternExample => 'Red, blue, red, blue — next is red.';
+
+  @override
+  String get helpPatternEnds => 'Complete 5 patterns to finish.';
+
+  @override
+  String get helpVisualPurpose =>
+      'Practice matching shapes by their orientation.';
+
+  @override
+  String get helpVisualWhat =>
+      'Select the shape that matches the target orientation.';
+
+  @override
+  String get helpVisualRules => 'Only one option is correct per round.';
+
+  @override
+  String get helpVisualExample =>
+      'An arrow pointing up matches another arrow pointing up.';
+
+  @override
+  String get helpVisualEnds => 'Complete 5 rounds.';
+
+  @override
+  String get helpLanguagePurpose => 'Practice grouping words into categories.';
+
+  @override
+  String get helpLanguageWhat => 'Read the word and tap the correct category.';
+
+  @override
+  String get helpLanguageRules => 'Choose fruits, animals, or colors.';
+
+  @override
+  String get helpLanguageExample => 'Apple belongs with fruits.';
+
+  @override
+  String get helpLanguageEnds => 'Sort 6 words to finish.';
+
+  @override
+  String get helpExecutivePurpose => 'Practice sorting items by a simple rule.';
+
+  @override
+  String get helpExecutiveWhat => 'Sort numbers: left for even, right for odd.';
+
+  @override
+  String get helpExecutiveRules =>
+      'Tap left for even numbers, right for odd numbers.';
+
+  @override
+  String get helpExecutiveExample => '4 goes left, 7 goes right.';
+
+  @override
+  String get helpExecutiveEnds => 'Sort 8 numbers to finish.';
 }

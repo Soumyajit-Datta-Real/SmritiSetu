@@ -414,4 +414,173 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get sosButton => 'SOS';
+
+  @override
+  String get more => 'আরও';
+
+  @override
+  String get paired => 'পেয়ার হয়েছে';
+
+  @override
+  String get notPaired => 'এখনো পেয়ার হয়নি';
+
+  @override
+  String weekLabel(int n) {
+    return 'সপ্তাহ $n';
+  }
+
+  @override
+  String get recentlyCompletedGames => 'সম্প্রতি শেষ খেলা';
+
+  @override
+  String get pendingActivities => 'বাকি কার্যকলাপ';
+
+  @override
+  String get findLabel => 'খুঁজুন';
+
+  @override
+  String roundOf(int current, int total) {
+    return 'রাউন্ড $current / $total';
+  }
+
+  @override
+  String get waitForGreen => 'সবুজের জন্য অপেক্ষা করুন…';
+
+  @override
+  String get tapNow => 'এখন ট্যাপ করুন!';
+
+  @override
+  String get tooEarly => 'খুব তাড়াতাড়ি! সবুজের জন্য অপেক্ষা করুন।';
+
+  @override
+  String get evenLeftOddRight => 'জোড় ←  → বিজোড়';
+
+  @override
+  String get sortLeft => 'বাম';
+
+  @override
+  String get sortRight => 'ডান';
+
+  @override
+  String get categoryFruits => 'ফল';
+
+  @override
+  String get categoryAnimals => 'প্রাণী';
+
+  @override
+  String get categoryColors => 'রঙ';
+
+  @override
+  String patternLabel(int current, int total) {
+    return 'প্যাটার্ন $current / $total';
+  }
+
+  @override
+  String get callCaretaker => 'caretaker-কে কল করুন';
+
+  @override
+  String get helpMemoryPurpose => 'বস্তুর স্থান মনে রাখার অনুশীলন।';
+
+  @override
+  String get helpMemoryWhat => 'কার্ড ট্যাপ করে উল্টান। জোড়া মিলান।';
+
+  @override
+  String get helpMemoryRules => 'একসাথে দুটি কার্ড খোলা থাকতে পারে।';
+
+  @override
+  String get helpMemoryExample => 'একটি তারা দেখলে অন্য তারা খুঁজুন।';
+
+  @override
+  String get helpMemoryEnds => 'সব জোড়া মিললে শেষ।';
+
+  @override
+  String get helpAttentionPurpose => 'বিভ্রান্তির মধ্যে লক্ষ্য খুঁজুন।';
+
+  @override
+  String get helpAttentionWhat => 'উপরে দেখানো সব লক্ষ্য ট্যাপ করুন।';
+
+  @override
+  String get helpAttentionRules => 'ভুল বস্তু ট্যাপ করবেন না।';
+
+  @override
+  String get helpAttentionExample => 'লক্ষ্য বৃত্ত হলে শুধু বৃত্ত ট্যাপ করুন।';
+
+  @override
+  String get helpAttentionEnds => 'সব লক্ষ্য পাওয়া গেলে শেষ।';
+
+  @override
+  String get helpReactionPurpose => 'দৃশ্য সংকেতে কত দ্রুত সাড়া দেন।';
+
+  @override
+  String get helpReactionWhat =>
+      'বৃত্ত সবুজ হলে যত তাড়াতাড়ি পারেন ট্যাপ করুন।';
+
+  @override
+  String get helpReactionRules => 'সবুজের আগে ট্যাপ করবেন না। ৫ রাউন্ড।';
+
+  @override
+  String get helpReactionExample => 'ধূসর বৃত্ত, অপেক্ষা, তারপর সবুজ — ট্যাপ।';
+
+  @override
+  String get helpReactionEnds => '৫ সফল ট্যাপের পর সময় সংরক্ষিত হয়।';
+
+  @override
+  String get helpPatternPurpose => 'অনুক্রমের পরের অংশ চিনুন।';
+
+  @override
+  String get helpPatternWhat => 'প্যাটার্ন দেখে অনুপস্থিত অংশ বেছে নিন।';
+
+  @override
+  String get helpPatternRules => 'প্যাটার্ন সম্পূর্ণ করে এমন বিকল্প বেছে নিন।';
+
+  @override
+  String get helpPatternExample => 'লাল, নীল, লাল, নীল — পরেরটি লাল।';
+
+  @override
+  String get helpPatternEnds => '৫টি প্যাটার্ন শেষ করুন।';
+
+  @override
+  String get helpVisualPurpose => 'আকৃতি দিক দিয়ে মিলান।';
+
+  @override
+  String get helpVisualWhat => 'লক্ষ্যের দিকের সাথে মিলে এমন আকৃতি বেছে নিন।';
+
+  @override
+  String get helpVisualRules => 'প্রতি রাউন্ডে একটি সঠিক উত্তর।';
+
+  @override
+  String get helpVisualExample => 'উপর তীরের সাথে উপর তীর।';
+
+  @override
+  String get helpVisualEnds => '৫ রাউন্ড শেষ করুন।';
+
+  @override
+  String get helpLanguagePurpose => 'শব্দকে বিভাগে রাখা।';
+
+  @override
+  String get helpLanguageWhat => 'শব্দ পড়ে সঠিক বিভাগ ট্যাপ করুন।';
+
+  @override
+  String get helpLanguageRules => 'ফল, প্রাণী বা রঙ বেছে নিন।';
+
+  @override
+  String get helpLanguageExample => 'আপেল ফলের মধ্যে পড়ে।';
+
+  @override
+  String get helpLanguageEnds => '৬টি শব্দ সাজান।';
+
+  @override
+  String get helpExecutivePurpose => 'নিয়ম অনুসারে সাজানো।';
+
+  @override
+  String get helpExecutiveWhat => 'জোড় বামে, বিজোড় ডানে।';
+
+  @override
+  String get helpExecutiveRules => 'জোড় সংখ্যা বাম, বিজোড় ডান।';
+
+  @override
+  String get helpExecutiveExample => '৪ বামে, ৭ ডানে।';
+
+  @override
+  String get helpExecutiveEnds => '৮টি সংখ্যা সাজান।';
 }

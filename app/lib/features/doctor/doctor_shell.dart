@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../core/constants/breakpoints.dart';
-import '../../../core/providers/providers.dart';
-import '../../shared/widgets/sync_status_banner.dart';
 
-final doctorDashboardProvider = FutureProvider<Map<String, dynamic>>((ref) async {
+import '../../l10n/app_localizations.dart';
+import '../../core/constants/breakpoints.dart';
+import '../../core/providers/providers.dart';
+import '../shared/widgets/sync_status_banner.dart';
+
+final doctorDashboardProvider = FutureProvider<Map<String, dynamic>>((
+  ref,
+) async {
   final api = ref.read(apiClientProvider);
   return api.get('/dashboard');
 });
@@ -50,14 +53,46 @@ class _DoctorShellState extends ConsumerState<DoctorShell> {
     }
 
     final destinations = [
-      NavigationDestination(icon: const Icon(Icons.dashboard_outlined), selectedIcon: const Icon(Icons.dashboard), label: l10n.dashboard),
-      NavigationDestination(icon: const Icon(Icons.people_outline), selectedIcon: const Icon(Icons.people), label: l10n.patients),
-      NavigationDestination(icon: const Icon(Icons.analytics_outlined), selectedIcon: const Icon(Icons.analytics), label: l10n.reports),
-      NavigationDestination(icon: const Icon(Icons.games_outlined), selectedIcon: const Icon(Icons.games), label: l10n.activities),
-      NavigationDestination(icon: const Icon(Icons.medication_outlined), selectedIcon: const Icon(Icons.medication), label: l10n.medications),
-      NavigationDestination(icon: const Icon(Icons.message_outlined), selectedIcon: const Icon(Icons.message), label: l10n.messages),
-      NavigationDestination(icon: const Icon(Icons.emergency_outlined), selectedIcon: const Icon(Icons.emergency), label: l10n.emergencies),
-      NavigationDestination(icon: const Icon(Icons.settings_outlined), selectedIcon: const Icon(Icons.settings), label: l10n.settings),
+      NavigationDestination(
+        icon: const Icon(Icons.dashboard_outlined),
+        selectedIcon: const Icon(Icons.dashboard),
+        label: l10n.dashboard,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.people_outline),
+        selectedIcon: const Icon(Icons.people),
+        label: l10n.patients,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.analytics_outlined),
+        selectedIcon: const Icon(Icons.analytics),
+        label: l10n.reports,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.games_outlined),
+        selectedIcon: const Icon(Icons.games),
+        label: l10n.activities,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.medication_outlined),
+        selectedIcon: const Icon(Icons.medication),
+        label: l10n.medications,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.message_outlined),
+        selectedIcon: const Icon(Icons.message),
+        label: l10n.messages,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.emergency_outlined),
+        selectedIcon: const Icon(Icons.emergency),
+        label: l10n.emergencies,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.settings_outlined),
+        selectedIcon: const Icon(Icons.settings),
+        label: l10n.settings,
+      ),
     ];
 
     if (isDesktop) {
@@ -68,12 +103,18 @@ class _DoctorShellState extends ConsumerState<DoctorShell> {
               extended: width > 1200,
               selectedIndex: _selectedIndex,
               onDestinationSelected: (i) => context.go(_routes[i]),
-              labelType: width > 1200 ? NavigationRailLabelType.none : NavigationRailLabelType.all,
-              destinations: destinations.map((d) => NavigationRailDestination(
-                icon: d.icon,
-                selectedIcon: d.selectedIcon,
-                label: Text(d.label),
-              )).toList(),
+              labelType: width > 1200
+                  ? NavigationRailLabelType.none
+                  : NavigationRailLabelType.all,
+              destinations: destinations
+                  .map(
+                    (d) => NavigationRailDestination(
+                      icon: d.icon,
+                      selectedIcon: d.selectedIcon,
+                      label: Text(d.label),
+                    ),
+                  )
+                  .toList(),
             ),
             const VerticalDivider(width: 1),
             Expanded(
@@ -108,14 +149,21 @@ class _DoctorShellState extends ConsumerState<DoctorShell> {
         },
         destinations: [
           ...destinations.take(4),
-          NavigationDestination(icon: const Icon(Icons.more_horiz), selectedIcon: const Icon(Icons.more_horiz), label: l10n.more),
+          NavigationDestination(
+            icon: const Icon(Icons.more_horiz),
+            selectedIcon: const Icon(Icons.more_horiz),
+            label: l10n.more,
+          ),
         ],
       ),
       drawer: Drawer(
         child: ListView(
           children: [
             DrawerHeader(
-              child: Text(l10n.appTitle, style: Theme.of(context).textTheme.headlineSmall),
+              child: Text(
+                l10n.appTitle,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
             ),
             for (var i = 4; i < destinations.length; i++)
               ListTile(

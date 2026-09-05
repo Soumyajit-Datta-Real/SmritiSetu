@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../../core/providers/providers.dart';
-import '../../domain/models/models.dart';
-import '../../data/api/api_client.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../core/providers/providers.dart';
+import '../../../domain/models/models.dart';
 
 class SyncStatusBanner extends ConsumerWidget {
   const SyncStatusBanner({super.key});
@@ -62,51 +61,3 @@ class SyncStatusBanner extends ConsumerWidget {
     return '$h:${time.minute.toString().padLeft(2, '0')} $ampm';
   }
 }
-
-class AuthRepository {
-  final ApiClient _api;
-  AuthRepository(this._api);
-
-  Future<Session> loginDoctor({
-    String? email,
-    String? phone,
-    required String password,
-  }) async {
-    final data = await _api.post('/auth/login', {
-      'email': ?email,
-      'phone': ?phone,
-      'password': password,
-    });
-    return Session.fromJson(data, UserRole.doctor);
-  }
-
-  Future<Session> registerDoctor({
-    required String email,
-    required String password,
-    required String name,
-    String? phone,
-  }) async {
-    final data = await _api.post('/auth/register', {
-      'email': email,
-      'password': password,
-      'name': name,
-      'phone': ?phone,
-    });
-    return Session.fromJson(data, UserRole.doctor);
-  }
-
-  Future<Session> pairPatient({
-    required String pairingCode,
-    required String deviceId,
-  }) async {
-    final data = await _api.post('/auth/pair', {
-      'pairing_code': pairingCode,
-      'device_id': deviceId,
-    });
-    return Session.fromJson(data, UserRole.patient);
-  }
-}
-
-final authRepositoryProvider = Provider(
-  (ref) => AuthRepository(ref.read(apiClientProvider)),
-);

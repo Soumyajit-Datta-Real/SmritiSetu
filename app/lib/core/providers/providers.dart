@@ -1,13 +1,17 @@
 import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../api/api_client.dart';
-import '../sync/sync_engine.dart';
+
+import '../../data/api/api_client.dart';
+import '../../data/sync/sync_engine.dart';
 import '../../domain/models/models.dart';
 
 final apiClientProvider = Provider((ref) => ApiClient());
-final syncEngineProvider = Provider((ref) => SyncEngine(ref.read(apiClientProvider)));
+final syncEngineProvider = Provider(
+  (ref) => SyncEngine(ref.read(apiClientProvider)),
+);
 
 final sessionProvider = StateNotifierProvider<SessionNotifier, Session?>((ref) {
   return SessionNotifier(ref);
@@ -54,7 +58,9 @@ class SessionNotifier extends StateNotifier<Session?> {
   }
 }
 
-final settingsProvider = StateNotifierProvider<SettingsNotifier, AppSettings>((ref) {
+final settingsProvider = StateNotifierProvider<SettingsNotifier, AppSettings>((
+  ref,
+) {
   return SettingsNotifier();
 });
 
@@ -91,18 +97,18 @@ class AppSettings {
     bool? gameReminders,
     bool? messageNotifications,
     bool? emergencyNotifications,
-  }) =>
-      AppSettings(
-        locale: locale ?? this.locale,
-        textScale: textScale ?? this.textScale,
-        highReadability: highReadability ?? this.highReadability,
-        reducedAnimation: reducedAnimation ?? this.reducedAnimation,
-        soundEnabled: soundEnabled ?? this.soundEnabled,
-        medicineReminders: medicineReminders ?? this.medicineReminders,
-        gameReminders: gameReminders ?? this.gameReminders,
-        messageNotifications: messageNotifications ?? this.messageNotifications,
-        emergencyNotifications: emergencyNotifications ?? this.emergencyNotifications,
-      );
+  }) => AppSettings(
+    locale: locale ?? this.locale,
+    textScale: textScale ?? this.textScale,
+    highReadability: highReadability ?? this.highReadability,
+    reducedAnimation: reducedAnimation ?? this.reducedAnimation,
+    soundEnabled: soundEnabled ?? this.soundEnabled,
+    medicineReminders: medicineReminders ?? this.medicineReminders,
+    gameReminders: gameReminders ?? this.gameReminders,
+    messageNotifications: messageNotifications ?? this.messageNotifications,
+    emergencyNotifications:
+        emergencyNotifications ?? this.emergencyNotifications,
+  );
 }
 
 class SettingsNotifier extends StateNotifier<AppSettings> {
@@ -136,10 +142,64 @@ class SettingsNotifier extends StateNotifier<AppSettings> {
     await prefs.setBool('medicineReminders', settings.medicineReminders);
     await prefs.setBool('gameReminders', settings.gameReminders);
     await prefs.setBool('messageNotifications', settings.messageNotifications);
-    await prefs.setBool('emergencyNotifications', settings.emergencyNotifications);
+    await prefs.setBool(
+      'emergencyNotifications',
+      settings.emergencyNotifications,
+    );
   }
 }
 
 final syncMetadataProvider = FutureProvider<SyncMetadata>((ref) async {
   return ref.read(syncEngineProvider).getMetadata();
 });
+
+class AuthRepository {
+  final ApiClient _api;
+
+  AuthRepository(this._api);
+
+  Future<Session> loginDoctor({
+    String? email,
+    String? phone,
+    required String password,
+  }) async {
+    final payload = <String, dynamic>{'password': password};
+    if (email != null) payload['email'] = email;
+    if (phone != null) payload['phone'] = phone;
+
+    final data = await _api.post('/auth/login', payload);
+    return Session.fromJson(data, UserRole.doctor);
+  }
+
+  Future<Session> registerDoctor({
+    required String email,
+    required String password,
+    required String name,
+    String? phone,
+  }) async {
+    final payload = <String, dynamic>{
+      'email': email,
+      'password': password,
+      'name': name,
+      'phone': ?phone,
+    };
+
+    final data = await _api.post('/auth/register', payload);
+    return Session.fromJson(data, UserRole.doctor);
+  }
+
+  Future<Session> pairPatient({
+    required String pairingCode,
+    required String deviceId,
+  }) async {
+    final data = await _api.post('/auth/pair', {
+      'pairing_code': pairingCode,
+      'device_id': deviceId,
+    });
+    return Session.fromJson(data, UserRole.patient);
+  }
+}
+
+final authRepositoryProvider = Provider(
+  (ref) => AuthRepository(ref.read(apiClientProvider)),
+);

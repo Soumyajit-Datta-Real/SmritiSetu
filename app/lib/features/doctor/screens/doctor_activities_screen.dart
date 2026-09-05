@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../core/providers/providers.dart';
-import '../../../features/games/game_registry.dart';
+import '../../games/core/cognitive_game.dart';
+import '../../games/game_registry.dart';
 import 'doctor_patients_screen.dart';
 
 class DoctorActivitiesScreen extends ConsumerStatefulWidget {

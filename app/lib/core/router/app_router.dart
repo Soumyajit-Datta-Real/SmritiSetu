@@ -1,18 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/providers/providers.dart';
-import '../domain/models/models.dart';
-import '../features/auth/screens/auth_screens.dart';
-import '../features/doctor/doctor_shell.dart';
-import '../features/doctor/screens/doctor_dashboard_screen.dart';
-import '../features/doctor/screens/doctor_patients_screen.dart';
-import '../features/doctor/screens/doctor_reports_screen.dart';
-import '../features/doctor/screens/doctor_activities_screen.dart';
-import '../features/patient/patient_screens.dart';
-import '../features/games/screens/game_play_screen.dart';
-import '../features/shared/settings/settings_screen.dart';
+import '../providers/providers.dart';
+import '../../domain/models/models.dart';
+import '../../features/auth/screens/auth_screens.dart';
+import '../../features/doctor/doctor_shell.dart';
+import '../../features/doctor/screens/doctor_dashboard_screen.dart';
+import '../../features/doctor/screens/doctor_patients_screen.dart';
+import '../../features/doctor/screens/doctor_reports_screen.dart';
+import '../../features/doctor/screens/doctor_activities_screen.dart';
+import '../../features/patient/patient_screens.dart';
+import '../../features/games/screens/game_play_screen.dart';
+import '../../features/shared/settings/settings_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final session = ref.watch(sessionProvider);
@@ -24,8 +23,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (session == null) {
         if (loc == '/' ||
             loc.startsWith('/doctor/login') ||
-            loc.startsWith('/patient/pair'))
+            loc.startsWith('/patient/pair')) {
           return null;
+        }
         if (loc.startsWith('/doctor') || loc.startsWith('/patient')) return '/';
         return null;
       }
@@ -34,10 +34,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           loc.startsWith('/patient/pair')) {
         return session.role == UserRole.doctor ? '/doctor' : '/patient';
       }
-      if (session.role == UserRole.doctor && loc.startsWith('/patient'))
+      if (session.role == UserRole.doctor && loc.startsWith('/patient')) {
         return '/doctor';
-      if (session.role == UserRole.patient && loc.startsWith('/doctor'))
+      }
+      if (session.role == UserRole.patient && loc.startsWith('/doctor')) {
         return '/patient';
+      }
       return null;
     },
     routes: [

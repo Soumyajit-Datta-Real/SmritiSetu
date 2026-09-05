@@ -1,21 +1,40 @@
-import Database from 'better-sqlite3';
+import { createRequire } from 'module';
 import { readFileSync, mkdirSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
 import { v4 as uuidv4 } from 'uuid';
 import bcrypt from 'bcryptjs';
 
+const require = createRequire(import.meta.url);
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DB_PATH = process.env.DB_PATH || join(__dirname, '../../data/smriti-setu.db');
 
 let db;
 
+function createDatabaseInstance(filePath) {
+  try {
+    const BetterSqlite3 = require('better-sqlite3');
+    const instance = new BetterSqlite3(filePath);
+    instance.pragma('journal_mode = WAL');
+    instance.pragma('foreign_keys = ON');
+    return instance;
+  } catch {
+    const { DatabaseSync } = require('node:sqlite');
+    const instance = new DatabaseSync(filePath);
+    instance.exec('PRAGMA journal_mode = WAL;');
+    instance.exec('PRAGMA foreign_keys = ON;');
+    if (!instance.pragma) {
+      instance.pragma = (str) => instance.exec(`PRAGMA ${str};`);
+    }
+    return instance;
+  }
+}
+
 export function getDb() {
   if (!db) {
     mkdirSync(dirname(DB_PATH), { recursive: true });
-    db = new Database(DB_PATH);
-    db.pragma('journal_mode = WAL');
-    db.pragma('foreign_keys = ON');
+    db = createDatabaseInstance(DB_PATH);
   }
   return db;
 }

@@ -1,6 +1,8 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
-import '../core/constants/api_config.dart';
+
+import '../../core/constants/api_config.dart';
 
 class ApiClient {
   final http.Client _client = http.Client();
@@ -9,11 +11,14 @@ class ApiClient {
   void setToken(String? token) => _token = token;
 
   Map<String, String> get _headers => {
-        'Content-Type': 'application/json',
-        if (_token != null) 'Authorization': 'Bearer $_token',
-      };
+    'Content-Type': 'application/json',
+    if (_token != null) 'Authorization': 'Bearer $_token',
+  };
 
-  Future<Map<String, dynamic>> post(String path, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> post(
+    String path,
+    Map<String, dynamic> body,
+  ) async {
     final response = await _client.post(
       Uri.parse('${ApiConfig.baseUrl}$path'),
       headers: _headers,
@@ -22,13 +27,20 @@ class ApiClient {
     return _handleResponse(response);
   }
 
-  Future<Map<String, dynamic>> get(String path, [Map<String, String>? query]) async {
-    final uri = Uri.parse('${ApiConfig.baseUrl}$path').replace(queryParameters: query);
+  Future<Map<String, dynamic>> get(
+    String path, [
+    Map<String, String>? query,
+  ]) async {
+    final uri = Uri.parse('${ApiConfig.baseUrl}$path')
+        .replace(queryParameters: query);
     final response = await _client.get(uri, headers: _headers);
     return _handleResponse(response);
   }
 
-  Future<Map<String, dynamic>> patch(String path, [Map<String, dynamic>? body]) async {
+  Future<Map<String, dynamic>> patch(
+    String path, [
+    Map<String, dynamic>? body,
+  ]) async {
     final response = await _client.patch(
       Uri.parse('${ApiConfig.baseUrl}$path'),
       headers: _headers,

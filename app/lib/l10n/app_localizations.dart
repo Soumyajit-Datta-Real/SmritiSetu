@@ -879,6 +879,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SOS'**
   String get sosButton;
+
+  /// No description provided for @more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get more;
+
+  /// No description provided for @paired.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired'**
+  String get paired;
+
+  /// No description provided for @notPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paired yet'**
+  String get notPaired;
+
+  /// No description provided for @weekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n}'**
+  String weekLabel(int n);
+
+  /// No description provided for @recentlyCompletedGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently completed games'**
+  String get recentlyCompletedGames;
+
+  /// No description provided for @pendingActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending activities'**
+  String get pendingActivities;
+
+  /// No description provided for @findLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get findLabel;
+
+  /// No description provided for @roundOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {current} / {total}'**
+  String roundOf(int current, int total);
+
+  /// No description provided for @waitForGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for green…'**
+  String get waitForGreen;
+
+  /// No description provided for @tapNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap now!'**
+  String get tapNow;
+
+  /// No description provided for @tooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Too early! Wait for green.'**
+  String get tooEarly;
+
+  /// No description provided for @evenLeftOddRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Even ←  → Odd'**
+  String get evenLeftOddRight;
+
+  /// No description provided for @sortLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get sortLeft;
+
+  /// No description provided for @sortRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get sortRight;
+
+  /// No description provided for @categoryFruits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits'**
+  String get categoryFruits;
+
+  /// No description provided for @categoryAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get categoryAnimals;
+
+  /// No description provided for @categoryColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get categoryColors;
+
+  /// No description provided for @patternLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern {current} / {total}'**
+  String patternLabel(int current, int total);
+
+  /// No description provided for @callCaretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Call caretaker'**
+  String get callCaretaker;
+
+  /// No description provided for @helpMemoryPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice remembering where objects are located.'**
+  String get helpMemoryPurpose;
+
+  /// No description provided for @helpMemoryWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap cards to flip them. Find matching pairs.'**
+  String get helpMemoryWhat;
+
+  /// No description provided for @helpMemoryRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Only two cards can be open at a time. Match all pairs to finish.'**
+  String get helpMemoryRules;
+
+  /// No description provided for @helpMemoryExample.
+  ///
+  /// In en, this message translates to:
+  /// **'If you see a star on one card, find the other star.'**
+  String get helpMemoryExample;
+
+  /// No description provided for @helpMemoryEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity ends when all pairs are matched.'**
+  String get helpMemoryEnds;
+
+  /// No description provided for @helpAttentionPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice focusing on specific objects among distractions.'**
+  String get helpAttentionPurpose;
+
+  /// No description provided for @helpAttentionWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and tap all target objects shown at the top.'**
+  String get helpAttentionWhat;
+
+  /// No description provided for @helpAttentionRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not tap wrong objects. Find all targets.'**
+  String get helpAttentionRules;
+
+  /// No description provided for @helpAttentionExample.
+  ///
+  /// In en, this message translates to:
+  /// **'If the target is a circle, tap only circles.'**
+  String get helpAttentionExample;
+
+  /// No description provided for @helpAttentionEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'The activity ends when all targets are found.'**
+  String get helpAttentionEnds;
+
+  /// No description provided for @helpReactionPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure how quickly you respond to a visual cue.'**
+  String get helpReactionPurpose;
+
+  /// No description provided for @helpReactionWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the circle to turn green, then tap as fast as you can.'**
+  String get helpReactionWhat;
+
+  /// No description provided for @helpReactionRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not tap before green appears. Complete 5 rounds.'**
+  String get helpReactionRules;
+
+  /// No description provided for @helpReactionExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray circle, wait, then green — tap.'**
+  String get helpReactionExample;
+
+  /// No description provided for @helpReactionEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'After 5 successful taps, your times are saved.'**
+  String get helpReactionEnds;
+
+  /// No description provided for @helpPatternPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Identify the next element in a visual sequence.'**
+  String get helpPatternPurpose;
+
+  /// No description provided for @helpPatternWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the pattern and select the missing piece.'**
+  String get helpPatternWhat;
+
+  /// No description provided for @helpPatternRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the option that completes the pattern.'**
+  String get helpPatternRules;
+
+  /// No description provided for @helpPatternExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Red, blue, red, blue — next is red.'**
+  String get helpPatternExample;
+
+  /// No description provided for @helpPatternEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 patterns to finish.'**
+  String get helpPatternEnds;
+
+  /// No description provided for @helpVisualPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice matching shapes by their orientation.'**
+  String get helpVisualPurpose;
+
+  /// No description provided for @helpVisualWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the shape that matches the target orientation.'**
+  String get helpVisualWhat;
+
+  /// No description provided for @helpVisualRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Only one option is correct per round.'**
+  String get helpVisualRules;
+
+  /// No description provided for @helpVisualExample.
+  ///
+  /// In en, this message translates to:
+  /// **'An arrow pointing up matches another arrow pointing up.'**
+  String get helpVisualExample;
+
+  /// No description provided for @helpVisualEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete 5 rounds.'**
+  String get helpVisualEnds;
+
+  /// No description provided for @helpLanguagePurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice grouping words into categories.'**
+  String get helpLanguagePurpose;
+
+  /// No description provided for @helpLanguageWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the word and tap the correct category.'**
+  String get helpLanguageWhat;
+
+  /// No description provided for @helpLanguageRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose fruits, animals, or colors.'**
+  String get helpLanguageRules;
+
+  /// No description provided for @helpLanguageExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple belongs with fruits.'**
+  String get helpLanguageExample;
+
+  /// No description provided for @helpLanguageEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort 6 words to finish.'**
+  String get helpLanguageEnds;
+
+  /// No description provided for @helpExecutivePurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice sorting items by a simple rule.'**
+  String get helpExecutivePurpose;
+
+  /// No description provided for @helpExecutiveWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort numbers: left for even, right for odd.'**
+  String get helpExecutiveWhat;
+
+  /// No description provided for @helpExecutiveRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap left for even numbers, right for odd numbers.'**
+  String get helpExecutiveRules;
+
+  /// No description provided for @helpExecutiveExample.
+  ///
+  /// In en, this message translates to:
+  /// **'4 goes left, 7 goes right.'**
+  String get helpExecutiveExample;
+
+  /// No description provided for @helpExecutiveEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort 8 numbers to finish.'**
+  String get helpExecutiveEnds;
 }
 
 class _AppLocalizationsDelegate

@@ -415,4 +415,174 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sosButton => 'SOS';
+
+  @override
+  String get more => 'और';
+
+  @override
+  String get paired => 'पेयर हो चुका';
+
+  @override
+  String get notPaired => 'अभी पेयर नहीं';
+
+  @override
+  String weekLabel(int n) {
+    return 'सप्ताह $n';
+  }
+
+  @override
+  String get recentlyCompletedGames => 'हाल में पूरे हुए खेल';
+
+  @override
+  String get pendingActivities => 'लंबित गतिविधियाँ';
+
+  @override
+  String get findLabel => 'खोजें';
+
+  @override
+  String roundOf(int current, int total) {
+    return 'राउंड $current / $total';
+  }
+
+  @override
+  String get waitForGreen => 'हरे रंग की प्रतीक्षा करें…';
+
+  @override
+  String get tapNow => 'अभी टैप करें!';
+
+  @override
+  String get tooEarly => 'बहुत जल्दी! हरे रंग की प्रतीक्षा करें।';
+
+  @override
+  String get evenLeftOddRight => 'सम ←  → विषम';
+
+  @override
+  String get sortLeft => 'बाएँ';
+
+  @override
+  String get sortRight => 'दाएँ';
+
+  @override
+  String get categoryFruits => 'फल';
+
+  @override
+  String get categoryAnimals => 'जानवर';
+
+  @override
+  String get categoryColors => 'रंग';
+
+  @override
+  String patternLabel(int current, int total) {
+    return 'पैटर्न $current / $total';
+  }
+
+  @override
+  String get callCaretaker => 'caretaker को कॉल करें';
+
+  @override
+  String get helpMemoryPurpose => 'वस्तुओं की जगह याद रखने का अभ्यास।';
+
+  @override
+  String get helpMemoryWhat => 'कार्ड टैप करके पलटें। जोड़ियाँ मिलाएँ।';
+
+  @override
+  String get helpMemoryRules => 'एक समय में दो कार्ड खुले रह सकते हैं।';
+
+  @override
+  String get helpMemoryExample => 'एक तारा दिखे तो दूसरा तारा खोजें।';
+
+  @override
+  String get helpMemoryEnds => 'सभी जोड़ियाँ मिलने पर गतिविधि समाप्त।';
+
+  @override
+  String get helpAttentionPurpose =>
+      'ध्यान भटकाने वाली वस्तुओं में लक्ष्य खोजें।';
+
+  @override
+  String get helpAttentionWhat => 'ऊपर दिखाए गए सभी लक्ष्य टैप करें।';
+
+  @override
+  String get helpAttentionRules => 'गलत वस्तुएँ न टैप करें।';
+
+  @override
+  String get helpAttentionExample => 'लक्ष्य वृत्त हो तो केवल वृत्त टैप करें।';
+
+  @override
+  String get helpAttentionEnds => 'सभी लक्ष्य मिलने पर समाप्त।';
+
+  @override
+  String get helpReactionPurpose =>
+      'दृश्य संकेत पर कितनी जल्दी प्रतिक्रिया दें।';
+
+  @override
+  String get helpReactionWhat => 'वृत्त हरा होने पर जितनी जल्दी हो टैप करें।';
+
+  @override
+  String get helpReactionRules => 'हरे से पहले टैप न करें। 5 राउंड पूरे करें।';
+
+  @override
+  String get helpReactionExample => 'धूसर वृत्त, प्रतीक्षा, फिर हरा — टैप।';
+
+  @override
+  String get helpReactionEnds => '5 सफल टैप के बाद समय सहेजे जाते हैं।';
+
+  @override
+  String get helpPatternPurpose => 'अनुक्रम का अगला तत्व पहचानें।';
+
+  @override
+  String get helpPatternWhat => 'पैटर्न देखकर लुप्त भाग चुनें।';
+
+  @override
+  String get helpPatternRules => 'पैटर्न पूरा करने वाला विकल्प चुनें।';
+
+  @override
+  String get helpPatternExample => 'लाल, नीला, लाल, नीला — अगला लाल।';
+
+  @override
+  String get helpPatternEnds => '5 पैटर्न पूरे करें।';
+
+  @override
+  String get helpVisualPurpose => 'आकृतियों को दिशा से मिलाएँ।';
+
+  @override
+  String get helpVisualWhat => 'लक्ष्य जैसी दिशा वाली आकृति चुनें।';
+
+  @override
+  String get helpVisualRules => 'प्रत्येक राउंड में एक सही विकल्प।';
+
+  @override
+  String get helpVisualExample => 'ऊपर तीर का मिलान ऊपर तीर से।';
+
+  @override
+  String get helpVisualEnds => '5 राउंड पूरे करें।';
+
+  @override
+  String get helpLanguagePurpose => 'शब्दों को श्रेणियों में रखना।';
+
+  @override
+  String get helpLanguageWhat => 'शब्द पढ़ें और सही श्रेणी टैप करें।';
+
+  @override
+  String get helpLanguageRules => 'फल, जानवर या रंग चुनें।';
+
+  @override
+  String get helpLanguageExample => 'सेब फलों में आता है।';
+
+  @override
+  String get helpLanguageEnds => '6 शब्द छाँटें।';
+
+  @override
+  String get helpExecutivePurpose => 'नियम से वस्तुओं को छाँटना।';
+
+  @override
+  String get helpExecutiveWhat => 'सम बाएँ, विषम दाएँ।';
+
+  @override
+  String get helpExecutiveRules => 'सम संख्या बाएँ, विषम दाएँ।';
+
+  @override
+  String get helpExecutiveExample => '4 बाएँ, 7 दाएँ।';
+
+  @override
+  String get helpExecutiveEnds => '8 संख्याएँ छाँटें।';
 }

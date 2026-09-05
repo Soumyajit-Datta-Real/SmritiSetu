@@ -3,14 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
-import '../../../l10n/app_localizations.dart';
-import '../../../core/constants/breakpoints.dart';
-import '../../../core/providers/providers.dart';
-import '../../../data/local/local_database.dart';
-import '../../../domain/models/models.dart';
-import '../../shared/widgets/sync_status_banner.dart';
-import '../../games/game_registry.dart';
-import '../../../data/notifications/notification_service.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../../core/constants/breakpoints.dart';
+import '../../core/providers/providers.dart';
+import '../../data/local/local_database.dart';
+import '../../data/notifications/notification_service.dart';
+import '../../domain/models/models.dart';
+import '../games/game_registry.dart';
+import '../shared/widgets/sync_status_banner.dart';
 
 class PatientShell extends ConsumerWidget {
   final Widget child;
@@ -25,9 +26,21 @@ class PatientShell extends ConsumerWidget {
     if (location.startsWith('/patient/settings')) index = 2;
     final width = MediaQuery.sizeOf(context).width;
     final destinations = [
-      NavigationDestination(icon: const Icon(Icons.home_outlined), selectedIcon: const Icon(Icons.home), label: l10n.dashboard),
-      NavigationDestination(icon: const Icon(Icons.message_outlined), selectedIcon: const Icon(Icons.message), label: l10n.messages),
-      NavigationDestination(icon: const Icon(Icons.settings_outlined), selectedIcon: const Icon(Icons.settings), label: l10n.settings),
+      NavigationDestination(
+        icon: const Icon(Icons.home_outlined),
+        selectedIcon: const Icon(Icons.home),
+        label: l10n.dashboard,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.message_outlined),
+        selectedIcon: const Icon(Icons.message),
+        label: l10n.messages,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.settings_outlined),
+        selectedIcon: const Icon(Icons.settings),
+        label: l10n.settings,
+      ),
     ];
     final routes = ['/patient', '/patient/messages', '/patient/settings'];
 
@@ -40,7 +53,13 @@ class PatientShell extends ConsumerWidget {
               selectedIndex: index,
               onDestinationSelected: (i) => context.go(routes[i]),
               destinations: destinations
-                  .map((d) => NavigationRailDestination(icon: d.icon, selectedIcon: d.selectedIcon, label: Text(d.label)))
+                  .map(
+                    (d) => NavigationRailDestination(
+                      icon: d.icon,
+                      selectedIcon: d.selectedIcon,
+                      label: Text(d.label),
+                    ),
+                  )
                   .toList(),
             ),
             const VerticalDivider(width: 1),
@@ -86,10 +105,12 @@ class PatientDashboardScreen extends ConsumerStatefulWidget {
   const PatientDashboardScreen({super.key});
 
   @override
-  ConsumerState<PatientDashboardScreen> createState() => _PatientDashboardScreenState();
+  ConsumerState<PatientDashboardScreen> createState() =>
+      _PatientDashboardScreenState();
 }
 
-class _PatientDashboardScreenState extends ConsumerState<PatientDashboardScreen> {
+class _PatientDashboardScreenState
+    extends ConsumerState<PatientDashboardScreen> {
   List<Map<String, dynamic>> _medications = [];
   List<Map<String, dynamic>> _assignments = [];
   List<Map<String, dynamic>> _medLogs = [];
@@ -105,7 +126,10 @@ class _PatientDashboardScreenState extends ConsumerState<PatientDashboardScreen>
   Future<void> _load() async {
     final db = await LocalDatabase.instance;
     final meds = await db.query('medications', where: 'is_active = 1');
-    final assignments = await db.query('game_assignments', where: 'is_active = 1');
+    final assignments = await db.query(
+      'game_assignments',
+      where: 'is_active = 1',
+    );
     final logs = await db.query('medication_logs');
     final results = await db.query('game_results');
     if (!mounted) return;
@@ -185,17 +209,27 @@ class _PatientDashboardScreenState extends ConsumerState<PatientDashboardScreen>
 
   ScheduleItemStatus _medStatus(Map<String, dynamic> med) {
     final today = DateTime.now().toIso8601String().split('T').first;
-    final logs = _medLogs.where((l) =>
-        l['medication_id'] == med['id'] && (l['scheduled_time'] as String).startsWith(today));
-    if (logs.any((l) => l['status'] == 'taken')) return ScheduleItemStatus.completed;
-    if (logs.any((l) => l['status'] == 'skipped' || l['status'] == 'missed')) return ScheduleItemStatus.missed;
+    final logs = _medLogs.where(
+      (l) =>
+          l['medication_id'] == med['id'] &&
+          (l['scheduled_time'] as String).startsWith(today),
+    );
+    if (logs.any((l) => l['status'] == 'taken')) {
+      return ScheduleItemStatus.completed;
+    }
+    if (logs.any((l) => l['status'] == 'skipped' || l['status'] == 'missed')) {
+      return ScheduleItemStatus.missed;
+    }
     return ScheduleItemStatus.upcoming;
   }
 
   ScheduleItemStatus _gameStatus(Map<String, dynamic> assignment) {
     final today = DateTime.now().toIso8601String().split('T').first;
-    final done = _gameResults.any((r) =>
-        r['game_id'] == assignment['game_id'] && (r['timestamp'] as String).startsWith(today));
+    final done = _gameResults.any(
+      (r) =>
+          r['game_id'] == assignment['game_id'] &&
+          (r['timestamp'] as String).startsWith(today),
+    );
     return done ? ScheduleItemStatus.completed : ScheduleItemStatus.upcoming;
   }
 
@@ -209,36 +243,52 @@ class _PatientDashboardScreenState extends ConsumerState<PatientDashboardScreen>
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          Text(_greeting(l10n, session?.name ?? ''), style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w600)),
+          Text(
+            _greeting(l10n, session?.name ?? ''),
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: 8),
           Align(
             alignment: Alignment.centerLeft,
             child: ElevatedButton.icon(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade700, minimumSize: const Size(160, 56)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red.shade700,
+                minimumSize: const Size(160, 56),
+              ),
               onPressed: () => context.push('/patient/sos'),
               icon: const Icon(Icons.emergency),
               label: Text(l10n.sosButton, style: const TextStyle(fontSize: 20)),
             ),
           ),
           const SizedBox(height: 24),
-          Text(l10n.todaySchedule, style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            l10n.todaySchedule,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 12),
-          ..._medications.map((m) => _ScheduleCard(
-                emoji: '💊',
-                title: '${l10n.medicine}: ${m['name']}',
-                subtitle: '${m['dosage']} · ${m['time_of_day']}',
-                status: _medStatus(m),
-                l10n: l10n,
-                onTap: () => _logMed(m),
-              )),
-          ..._assignments.map((a) => _ScheduleCard(
-                emoji: _emojiFor(a['category'] as String?),
-                title: localizedGameName(l10n, a['game_id'] as String),
-                subtitle: a['category'] as String? ?? '',
-                status: _gameStatus(a),
-                l10n: l10n,
-                onTap: () => context.push('/patient/game/${a['game_id']}?assignment=${a['id']}&difficulty=${a['difficulty']}'),
-              )),
+          ..._medications.map(
+            (m) => _ScheduleCard(
+              emoji: '💊',
+              title: '${l10n.medicine}: ${m['name']}',
+              subtitle: '${m['dosage']} · ${m['time_of_day']}',
+              status: _medStatus(m),
+              l10n: l10n,
+              onTap: () => _logMed(m),
+            ),
+          ),
+          ..._assignments.map(
+            (a) => _ScheduleCard(
+              emoji: _emojiFor(a['category'] as String?),
+              title: localizedGameName(l10n, a['game_id'] as String),
+              subtitle: a['category'] as String? ?? '',
+              status: _gameStatus(a),
+              l10n: l10n,
+              onTap: () => context.push(
+                '/patient/game/${a['game_id']}?assignment=${a['id']}&difficulty=${a['difficulty']}',
+              ),
+            ),
+          ),
           if (_medications.isEmpty && _assignments.isEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 24),
@@ -251,14 +301,22 @@ class _PatientDashboardScreenState extends ConsumerState<PatientDashboardScreen>
 
   String _emojiFor(String? cat) {
     switch (cat) {
-      case 'memory': return '🧠';
-      case 'attention': return '🎯';
-      case 'visual': return '👁';
-      case 'reaction': return '⚡';
-      case 'pattern': return '🔷';
-      case 'language': return '🗣';
-      case 'executive': return '📋';
-      default: return '🎮';
+      case 'memory':
+        return '🧠';
+      case 'attention':
+        return '🎯';
+      case 'visual':
+        return '👁';
+      case 'reaction':
+        return '⚡';
+      case 'pattern':
+        return '🔷';
+      case 'language':
+        return '🗣';
+      case 'executive':
+        return '📋';
+      default:
+        return '🎮';
     }
   }
 
@@ -270,14 +328,22 @@ class _PatientDashboardScreenState extends ConsumerState<PatientDashboardScreen>
         title: Text(med['name'] as String),
         content: Text(med['dosage'] as String),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, 'skipped'), child: Text(l10n.medicineSkipped)),
-          ElevatedButton(onPressed: () => Navigator.pop(ctx, 'taken'), child: Text(l10n.medicineTaken)),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, 'skipped'),
+            child: Text(l10n.medicineSkipped),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, 'taken'),
+            child: Text(l10n.medicineTaken),
+          ),
         ],
       ),
     );
     if (choice == null) return;
     final session = ref.read(sessionProvider);
-    await ref.read(syncEngineProvider).logMedication(
+    await ref
+        .read(syncEngineProvider)
+        .logMedication(
           medicationId: med['id'] as String,
           patientId: session!.userId,
           status: choice,
@@ -306,19 +372,27 @@ class _ScheduleCard extends StatelessWidget {
 
   String _statusLabel() {
     switch (status) {
-      case ScheduleItemStatus.upcoming: return l10n.statusUpcoming;
-      case ScheduleItemStatus.completed: return l10n.statusCompleted;
-      case ScheduleItemStatus.missed: return l10n.statusMissed;
-      case ScheduleItemStatus.inProgress: return l10n.statusInProgress;
+      case ScheduleItemStatus.upcoming:
+        return l10n.statusUpcoming;
+      case ScheduleItemStatus.completed:
+        return l10n.statusCompleted;
+      case ScheduleItemStatus.missed:
+        return l10n.statusMissed;
+      case ScheduleItemStatus.inProgress:
+        return l10n.statusInProgress;
     }
   }
 
   Color _statusColor() {
     switch (status) {
-      case ScheduleItemStatus.upcoming: return Colors.blue.shade50;
-      case ScheduleItemStatus.completed: return Colors.green.shade50;
-      case ScheduleItemStatus.missed: return Colors.red.shade50;
-      case ScheduleItemStatus.inProgress: return Colors.orange.shade50;
+      case ScheduleItemStatus.upcoming:
+        return Colors.blue.shade50;
+      case ScheduleItemStatus.completed:
+        return Colors.green.shade50;
+      case ScheduleItemStatus.missed:
+        return Colors.red.shade50;
+      case ScheduleItemStatus.inProgress:
+        return Colors.orange.shade50;
     }
   }
 
@@ -342,7 +416,10 @@ class _ScheduleCard extends StatelessWidget {
                   children: [
                     Text(title, style: Theme.of(context).textTheme.titleLarge),
                     Text(subtitle),
-                    Text(_statusLabel(), style: Theme.of(context).textTheme.labelLarge),
+                    Text(
+                      _statusLabel(),
+                      style: Theme.of(context).textTheme.labelLarge,
+                    ),
                   ],
                 ),
               ),
@@ -380,12 +457,19 @@ class _SosScreenState extends ConsumerState<SosScreen> {
             if (!_sent) ...[
               const Icon(Icons.emergency, size: 80, color: Colors.red),
               const SizedBox(height: 16),
-              Text(l10n.emergencyConfirmTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                l10n.emergencyConfirmTitle,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               const SizedBox(height: 12),
               Text(l10n.emergencyConfirmMessage, textAlign: TextAlign.center),
               const SizedBox(height: 32),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade700, minimumSize: const Size.fromHeight(56)),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red.shade700,
+                  minimumSize: const Size.fromHeight(56),
+                ),
                 onPressed: () async {
                   final session = ref.read(sessionProvider);
                   final sync = ref.read(syncEngineProvider);
@@ -398,7 +482,10 @@ class _SosScreenState extends ConsumerState<SosScreen> {
                 },
                 child: Text(l10n.emergencyConfirm),
               ),
-              TextButton(onPressed: () => context.pop(), child: Text(l10n.emergencyCancel)),
+              TextButton(
+                onPressed: () => context.pop(),
+                child: Text(l10n.emergencyCancel),
+              ),
               if (ref.read(sessionProvider)?.doctorPhone != null)
                 TextButton(
                   onPressed: () async {
@@ -412,7 +499,11 @@ class _SosScreenState extends ConsumerState<SosScreen> {
                   child: Text(l10n.callCaretaker),
                 ),
             ] else
-              Text(_offline ? l10n.emergencySavedOffline : l10n.emergencySent, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                _offline ? l10n.emergencySavedOffline : l10n.emergencySent,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
           ],
         ),
       ),
@@ -424,7 +515,8 @@ class PatientMessagesScreen extends ConsumerStatefulWidget {
   const PatientMessagesScreen({super.key});
 
   @override
-  ConsumerState<PatientMessagesScreen> createState() => _PatientMessagesScreenState();
+  ConsumerState<PatientMessagesScreen> createState() =>
+      _PatientMessagesScreenState();
 }
 
 class _PatientMessagesScreenState extends ConsumerState<PatientMessagesScreen> {
@@ -485,12 +577,17 @@ class _PatientMessagesScreenState extends ConsumerState<PatientMessagesScreen> {
                 final m = _messages[i];
                 final mine = m['sender_role'] == 'patient';
                 return Align(
-                  alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
+                  alignment: mine
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
                   child: Container(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: mine ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.15) : Colors.grey.shade200,
+                      color: mine
+                          ? Theme.of(context).colorScheme.primary
+                                .withValues(alpha: 0.15)
+                          : Colors.grey.shade200,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(m['content'] as String),
@@ -503,7 +600,12 @@ class _PatientMessagesScreenState extends ConsumerState<PatientMessagesScreen> {
             padding: const EdgeInsets.all(8),
             child: Row(
               children: [
-                Expanded(child: TextField(controller: _controller, decoration: InputDecoration(hintText: l10n.typeMessage))),
+                Expanded(
+                  child: TextField(
+                    controller: _controller,
+                    decoration: InputDecoration(hintText: l10n.typeMessage),
+                  ),
+                ),
                 IconButton(
                   icon: const Icon(Icons.send),
                   onPressed: () async {

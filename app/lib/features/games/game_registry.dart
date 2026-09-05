@@ -1,4 +1,4 @@
-import '../../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 import 'core/cognitive_game.dart';
 import 'implementations/memory_cards_game.dart';
 import 'implementations/attention_find_game.dart';
